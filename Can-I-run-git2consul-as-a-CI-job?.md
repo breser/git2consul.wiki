@@ -36,6 +36,12 @@ runs and exits in the end of the update.
 Note that the `--config-file` is necessary only on the first run.
 On consecutive runs, if the `--config-file` is not provided - it uses the config it finds on the consul, which must always be provided, [either as CLI switches, or as environment-variables.](https://github.com/breser/git2consul#environment-variables). 
 
+If you are using `git2consul` to pour multiple repositories to the same consul - you may consider deleting the config it stores on consul before running `git2consul`, so it won't try to clone all other repos in the same job.
+
+e.g:
+```
+curl -X DELETE -H "X-Consul-Token: $TOKEN" http://host.docker.internal:8500/v1/kv/git2consul/config
+```
 
 ## in gitlab-CI
 
