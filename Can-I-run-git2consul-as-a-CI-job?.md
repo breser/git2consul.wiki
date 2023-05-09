@@ -52,8 +52,9 @@ TBD
 Assume this project structure:
 ```
 + consul-data (directory, with all the git2consul keys)
-+ .gitlab-ci.yaml (file)
-+ git2consul.template.json
+|  + ...
++ .gitlab-ci.yaml (file - see below)
++ git2consul.template.json (file - see below)
 ```
 
 **.gitlab-ci.yaml**:
