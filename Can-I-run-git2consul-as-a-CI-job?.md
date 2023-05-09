@@ -51,9 +51,9 @@ Assume this project structure:
 ```yaml
 stages: [ setup ]
 
-setup:
+git2consul:
   image: node:lts
-  stage: git2consul
+  stage: setup
   variables:
     CONSUL_ENDPOINT: localhost
     CONSUL_PORT: 8500
