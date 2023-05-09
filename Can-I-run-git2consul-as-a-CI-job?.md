@@ -37,9 +37,11 @@ Note that the `--config-file` is necessary only on the first run.
 On consecutive runs, if the `--config-file` is not provided - it uses the config it finds on the consul, which must always be provided, [either as CLI switches, or as environment-variables.](https://github.com/breser/git2consul#environment-variables). 
 
 If you are using `git2consul` to pour multiple repositories to the same consul then use one of the following options:
-1. provide each repo with it's own `--config-key`
+1. provide each repo with it's own `--config-key`. e.g. 
+```
+git2consul --config-key git2consul/repo1-config
+```
 2. delete the config it stores on consul before running `git2consul`, and let the `config_seeder` create it from scratch.  You can use this method only if all your repos run in CI (i.e none of them use `git2consul` that runs as a service and uses hooks)
-
 e.g:
 ```
 curl -X DELETE -H "X-Consul-Token: $TOKEN" http://$CONSUL_ENDPOINT:$CONSUL_PORT/v1/kv/git2consul/config
