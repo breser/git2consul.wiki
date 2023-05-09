@@ -37,12 +37,6 @@ Note that the `--config-file` is necessary only on the first run.
 On consecutive runs, if the `--config-file` is not provided - it uses the config it finds on the consul, which must always be provided, [either as CLI switches, or as environment-variables.](https://github.com/breser/git2consul#environment-variables). 
 
 
-## in Jenkins
-TBD
-
-## in github actions
-TBD
-
 ## in gitlab-CI
 
 **NOTES:**
@@ -101,3 +95,9 @@ git2consul:
    }]
 }
 ```
+
+## in Jenkins
+TBD
+
+## in github actions
+TBD
