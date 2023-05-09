@@ -8,7 +8,7 @@ npm i -g git2consul pino-pretty
 
 When you provide a single repo, and do not include any hooks - the process runs, and exits once the repo is udpated.
 
-e.g:
+e.g, assuming file:
 ```
 {
   "local_store": "/var/git2consul/.cache",
@@ -26,6 +26,17 @@ e.g:
    }]
 }
 ```
+
+Then, running:
+```
+git2consul --config-file git2consul.json | pino-pretty --ignore v
+```
+runs and exits in the end of the update.
+
+Note that the `--config-file` is necessary only on the first run.
+On consecutive runs, if the `--config-file` is not provided - it uses the config it finds on the consul, which must always be provided, [either as CLI switches, or as environment-variables.](https://github.com/breser/git2consul#environment-variables). 
+
+
 ## in Jenkins
 TBD
 
@@ -54,6 +65,9 @@ stages: [ setup ]
 git2consul:
   image: node:lts
   stage: setup
+  rules:
+    - changes: 
+       - consul-data/**/*
   variables:
     CONSUL_ENDPOINT: localhost
     CONSUL_PORT: 8500
