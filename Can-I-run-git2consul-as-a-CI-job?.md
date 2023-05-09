@@ -108,7 +108,32 @@ Note: `CI_REPOSITORY_URL` is a gitlab-ci built-in CI variable.
 ```
 
 ## in Jenkins
-TBD
+
+**Jenkinsfile**
+
+This jenkinsfile assumes that:
+1. the runner has in it's context `git2consul` installed
+2. the project has env-variables for `CONSUL_PORT`, `CONSUL_ENDPOINT`, `TOKEN`
+3. the project contains `git2consul.json` which has one repo and no hooks.
+
+```
+pipeline {
+    agent any
+    
+    stages {
+        
+        stage('Update Consul') {
+            steps {
+                sh "git2consul --config-key=$CONSUL_CONFIG_KEY --config-file git2consul.json"
+                //TBD: it seems to fail when trying to pipe the command. 
+                //     need to find how to pipe it to `pino-pretty`
+            }
+        }
+     
+    }
+}
+```
+
 
 ## in github actions
 TBD
