@@ -75,6 +75,7 @@ git2consul:
     paths: 
      - .git2consul-cache
 ```
+Note: `CI_REPOSITORY_URL` is a gitlab-ci built-in CI variable.
 
 **git2consul.template.json**:
 ```json
