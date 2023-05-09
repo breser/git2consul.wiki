@@ -40,7 +40,7 @@ If you are using `git2consul` to pour multiple repositories to the same consul -
 
 e.g:
 ```
-curl -X DELETE -H "X-Consul-Token: $TOKEN" http://host.docker.internal:8500/v1/kv/git2consul/config
+curl -X DELETE -H "X-Consul-Token: $TOKEN" http://$CONSUL_ENDPOINT:$CONSUL_PORT/v1/kv/git2consul/config
 ```
 
 ## in gitlab-CI
