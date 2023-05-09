@@ -92,7 +92,7 @@ Note: `CI_REPOSITORY_URL` is a gitlab-ci built-in CI variable.
     "name" : "main",
     "url": "@REPO@",
     "branches": ["master"],
-    "source_root: "consul-data"
+    "source_root": "consul-data"
    }]
 }
 ```
