@@ -49,7 +49,7 @@ curl -X DELETE -H "X-Consul-Token: $TOKEN" http://$CONSUL_ENDPOINT:$CONSUL_PORT/
 
 **NOTES:**
 1.  would have been better if it did not need to checkout the repo, but use the repo found already checked out by gitlab. If anybody finds how to do that - update this page.
-2. If your repo is private - you need to add creds as part of the URL or using similar technique
+2. If your repo is private - you need to add creds as part of the URL or using similar technique demonstrated below
 
 Assume this project structure:
 ```
